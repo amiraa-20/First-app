@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quote App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            direction: rtl;
+        }
+        .container {
+            text-align: center;
+            background: pink;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            width: 80%;
+            max-width: 400px;
+        }
+        h1 { color: #333; margin-bottom: 20px; }
+        p { font-size: 1.2rem; min-height: 50px; color: #555; }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+        button:active { transform: scale(0.9); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Quote</h1>
+        <p id="quote">اضغطي على الزرار لتظهر لكِ رسالة..</p>
+        <button onclick="generateQuote()">New Quote</button>
+    </div>
+
+    <script>
+        function generateQuote() {
+            const quotes = [
+                "Don't stop until you are proud.",
+                "تُبنى الغايات بالتعب.",
+                "مرة Try ومرة Cry وأهي ماشية",
+                "لا أبرح حتى أبلغ.",
+                "Never Stop Learning.",
+                "Just believe in your dreams.",
+                "ما تراه صعباً الآن، سيكون سهلاً غداً إذا استمررت."
+            ];
+            const randomIndex = Math.floor(Math.random() * quotes.length);
+            document.getElementById("quote").innerText = quotes[randomIndex];
+        }
+    </script>
+</body>
+</html>
